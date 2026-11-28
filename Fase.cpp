@@ -231,7 +231,7 @@ int Fase::getPontos() const
 void Fase::salvar()
 {
     const string arquivos[] = {"jogador", "inim_bambu", "inim_duendeazul", "samurai", "projetil",
-                               "plataforma", "obst_slime", "obst_espinhos", "chao"};
+                               "plataforma", "obst_slime", "obst_espinhos"};
 
     for (const string& a : arquivos)
         ofstream("save/" + a + ".txt");//abre sem ios::app: apaga o salvamento anterior
@@ -245,6 +245,7 @@ void Fase::recuperar()
     bool ativo, danoso;
     int vidas, invenc, nivel, num, pts;
     string linha;
+    map<int, Samurai*> samurais;
 
     //jogadores: cria 1 ou 2 como no jogo normal e depois aplica o estado salvo
     vector<string> linhas;
@@ -274,9 +275,11 @@ void Fase::recuperar()
     {
         ifstream arq("save/" + inimigos[t] + ".txt");
 
-        while (arq >> x >> y >> ativo >> vidas >> velY >> invenc >> nivel)
+        int passos, direcao;
+
+        while (arq >> x >> y >> ativo >> vidas >> velY >> invenc >> nivel >> passos >> direcao)
         {
-            getline(arq, linha);//resto da linha (contador, direcao, recarga): recomeçam do zero
+            getline(arq, linha);
 
             Inimigo* pI;
             if (t == 0)
@@ -284,11 +287,21 @@ void Fase::recuperar()
             else if (t == 1)
                 pI = new Inim_DuendeAzul(x, y);
             else
-                pI = new Samurai(x, y, &lista_ents, &GC);
+            {
+                Samurai* pS = new Samurai(x, y, &lista_ents, &GC);
+
+                int recarga, honra, idSalvo;
+                istringstream(linha) >> recarga >> honra >> idSalvo;
+                samurais[idSalvo] = pS;
+
+                pI = pS;
+            }
 
             pI->setAtivo(ativo);
             pI->setNumVidas(vidas);
             pI->setVelocidadeY(velY);
+            pI->setNivelMaldade(nivel);
+            pI->setPatrulha(passos, direcao);
             lista_ents.incluir(pI);
             GC.incluirInimigo(pI);
         }
@@ -317,10 +330,12 @@ void Fase::recuperar()
     }
 
     //projéteis: x y ativo dano velocidade
+    int idAtirador;
     ifstream arqP("save/projetil.txt");
-    while (arqP >> x >> y >> ativo >> num >> valor)
+    while (arqP >> x >> y >> ativo >> num >> valor >> idAtirador)
     {
-        Projetil* pP = new Projetil(x, y, 20, 20, num, valor);//num = dano, valor = velocidade
+        Samurai* pAtirador = samurais.count(idAtirador) ? samurais[idAtirador] : nullptr;
+        Projetil* pP = new Projetil(x, y, 20, 20, num, valor, pAtirador);//num = dano, valor = velocidade
         lista_ents.incluir(pP);
         GC.incluirProjetil(pP);
     }
