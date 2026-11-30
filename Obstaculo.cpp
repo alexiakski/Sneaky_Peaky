@@ -31,19 +31,4 @@ void Obstaculo::salvarDataBuffer()
 
 }
 
-/*void Obstaculo::obstaculizar (Jogador *pJ)
-{
-    if(pJ == nullptr)
-        return;
-
-    if(danoso)
-    {
-        pJ->reposicionarJogObst(getBounds());
-        *pJ -= 1;
-    }
-    else
-    {
-        pJ->reposicionarJogObst(getBounds());
-    }
-}*/
 }

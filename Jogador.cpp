@@ -110,18 +110,8 @@ void Jogador::mover()
     //verifica o movimento do jogador
     if (sf::Keyboard::isKeyPressed(teclaCima) && chao)// não pula se já estiver no ar
     {
-        /*y -= velocidade;
-        direcao = 1;
-        andando = true;*/
-
         velocidadeY = -10;
         chao = false;
-    }
-    if (sf::Keyboard::isKeyPressed(teclaBaixo))//não funciona mais
-    {
-        /*y += velocidade;
-        direcao = 0;
-        andando = true;*/
     }
     if (sf::Keyboard::isKeyPressed(teclaEsquerda))
     {

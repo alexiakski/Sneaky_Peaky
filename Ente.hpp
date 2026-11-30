@@ -12,7 +12,7 @@ class Ente
         int id;
         static int cont;
         static Gerenciadores::Gerenciador_Grafico* pGG;
-        sf::RectangleShape* pFig;//trocar quando escolher sprite
+        sf::RectangleShape* pFig;
 
     public:
 
