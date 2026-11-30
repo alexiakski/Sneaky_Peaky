@@ -5,7 +5,7 @@ using namespace Entidades::Personagens;
 namespace Entidades::Obstaculos 
 {
 Obst_Espinhos::Obst_Espinhos(float x, float y, float largura, float altura, short int danosidade)
-            :Obstaculo(x, y, largura, altura), danosidade(danosidade)
+            :Obstaculo(x, y, largura, altura, true), danosidade(danosidade)
 {
     if (pFig != nullptr)
         {
@@ -51,6 +51,8 @@ void Obst_Espinhos::obstaculizar (Jogador *pJ)
         return;
 
     pJ->reposicionarJogObst(getBounds());
-    *pJ -= danosidade;
+
+    if(danoso && (rand() %1000000 != 0)) //Chance de um em um milhão de não sofrer dano
+        *pJ -= danosidade;
 }
 }
