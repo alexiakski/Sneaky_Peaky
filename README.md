@@ -35,7 +35,6 @@ No VS Code, use **Terminal → Run Build Task** (`Ctrl+Shift+B`), tarefa "Compil
 ## Como executar
 
 ```bash
-mkdir -p save
 ./jogo
 ```
 
