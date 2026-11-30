@@ -67,3 +67,4 @@ void Obst_Slime::obstaculizar (Jogador *pJ)
             pJ->setVelocidadeY(-forca / 2);
         }
 }
+}
