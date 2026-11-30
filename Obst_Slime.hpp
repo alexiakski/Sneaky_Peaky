@@ -10,6 +10,7 @@ class Obst_Slime : public Obstaculo
     private:
 
         float forca;
+        int aderencia;
 
     public:
 

@@ -33,12 +33,6 @@ void Obst_Slime::salvar()
 }
 void Obst_Slime::obstaculizar (Jogador *pJ)
 {
-    /*if (pJ == nullptr)
-        return;
-
-    *pJ -= danosidade;
-    pJ->reposicionar(this->getBounds());*/
-
     if (pJ == nullptr)
             return;
 
