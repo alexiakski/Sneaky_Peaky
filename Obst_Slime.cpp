@@ -5,7 +5,7 @@ namespace Entidades::Obstaculos
 {
 
 Obst_Slime::Obst_Slime(float x, float y, float largura, float altura, float forca)
-            :Obstaculo(x, y, largura, altura, true), forca(forca)
+            :Obstaculo(x, y, largura, altura, false), forca(forca)
 {
     if (pFig != nullptr)
     { 
@@ -21,6 +21,9 @@ Obst_Slime::~Obst_Slime()
 
 void Obst_Slime::executar() 
 {
+    if (rand() % 1000000 == 0)//chance de mudar de danoso para não danoso e vice-versa
+        danoso = !danoso;
+    
     if (pFig != nullptr)
         pFig->setPosition(x, y);
 }
@@ -42,16 +45,16 @@ void Obst_Slime::obstaculizar (Jogador *pJ)
 
         if (pJ->getVelocidadeY() > 0 && pesJog <= y + 12)//caiu em cima: quica para cima
         {
-            if (danoso && rand() % 1000000 == 0) //Chance de um em um milhão de sofrer dano
-            pJ->sofrerAtaque(10);
+            if (danoso)
+                pJ->sofrerAtaque(1);
 
             pJ->setPosicao(pJ->getX(), y - pJ->getAltura());
             pJ->setVelocidadeY(-forca);
         }
         else if (centroJogX < x)//encostou pela esquerda: volta para a esquerda
         {
-            if (danoso && rand() % 1000000 == 0) //Chance de um em um milhão de sofrer dano
-            pJ->sofrerAtaque(10);
+            if (danoso)
+                pJ->sofrerAtaque(1);
 
             pJ->setPosicao(x - pJ->getLargura(), pJ->getY());
             pJ->setEmpurraoX(-forca / 2);
@@ -59,8 +62,8 @@ void Obst_Slime::obstaculizar (Jogador *pJ)
         }
         else if (centroJogX > x + largura)//encostou pela direita: volta para a direita
         {
-            if (danoso && rand() % 1000000 == 0) //Chance de um em um milhão de sofrer dano
-            pJ->sofrerAtaque(10);
+            if (danoso)
+                pJ->sofrerAtaque(1);
 
             pJ->setPosicao(x + largura, pJ->getY());
             pJ->setEmpurraoX(forca / 2);

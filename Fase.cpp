@@ -324,6 +324,7 @@ void Fase::recuperar()
             else
                 pO = new Obst_Espinhos(x, y, 30, 30, valor);//valor = danosidade
 
+            pO->setDanoso(danoso);
             lista_ents.incluir(pO);
             GC.incluirObstaculo(pO);
         }

@@ -5,7 +5,7 @@ namespace Entidades::Obstaculos
 {
 
 Plataforma::Plataforma(float x, float y, float largura, float altura, float velocidadeY)
-            :Obstaculo(x, y, largura, altura, true), velocidadeY(velocidadeY)
+            :Obstaculo(x, y, largura, altura, false), velocidadeY(velocidadeY)
 {
     if (pFig != nullptr)
         {
@@ -21,6 +21,9 @@ Plataforma::~Plataforma()
 
 void Plataforma::executar()
 {
+    if (rand() % 1000000 == 0)//chance de mudar de danosa para não danosa e vice-versa
+        danoso = !danoso;
+
     if (pFig != nullptr)
         pFig->setPosition(x, y);
 }
@@ -43,8 +46,8 @@ void Plataforma::obstaculizar (Jogador *pJ)
         {
             pJ->reposicionar(this->getBounds());
 
-            if (danoso && rand() % 1000000 == 0) // Possibilidade da plataforma causar dano no jogador
-                pJ->sofrerAtaque(10);
+            if (danoso)
+                pJ->sofrerAtaque(1);
         }
     if (y <= 170)//linha mais alta: ar rarefeito
         pJ->setLento(30);//30 frames
