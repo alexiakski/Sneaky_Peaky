@@ -21,7 +21,7 @@ Obst_Slime::~Obst_Slime()
 
 void Obst_Slime::executar() 
 {
-    if (rand() % 1000000 == 0)//chance de mudar de danoso para não danoso e vice-versa
+    if (rand() % 500000 == 0)//chance de 1 em 500 mil mudar de danoso para não danoso e vice-versa
         danoso = !danoso;
     
     if (pFig != nullptr)

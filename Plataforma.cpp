@@ -21,7 +21,7 @@ Plataforma::~Plataforma()
 
 void Plataforma::executar()
 {
-    if (rand() % 1000000 == 0)//chance de mudar de danosa para não danosa e vice-versa
+    if (rand() % 2000000 == 0)//chance de 1 em 2 milhões mudar de danoso para não danoso e vice-versa
         danoso = !danoso;
 
     if (pFig != nullptr)
